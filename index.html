@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jing-Sheng Chen</title>
-  <meta name="description" content="Jing-Sheng Chen — Ph.D. student in Computer Science at National Taiwan University, working on scene-consistent video generation and depth estimation." />
+  <meta name="description" content="Jing-Sheng Chen — Ph.D. student in Computer Science at National Taiwan University, working on computer vision and deep learning." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
@@ -232,34 +232,52 @@
 
     /* ---------- publications ---------- */
 
-    .pub {
-      border-left: 2px solid var(--line);
-      padding-left: 1rem;
-      margin-bottom: 1.25rem;
-    }
-
     .pub .pub-title {
       font-weight: 600;
-      font-size: 0.98rem;
+      font-size: 1.02rem;
       color: var(--navy);
       line-height: 1.45;
     }
 
     .pub .authors {
-      font-size: 0.83rem;
-      color: var(--faint);
-      margin-top: 0.25rem;
+      font-size: 0.86rem;
+      color: var(--soft);
+      margin-top: 0.3rem;
     }
 
-    .pub .authors u { text-decoration: none; font-weight: 600; color: var(--soft); }
-
-    .pub .venue a { color: var(--accent); }
+    .pub .authors b { font-weight: 600; color: var(--ink); }
 
     .pub .venue {
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       color: var(--muted);
-      margin-top: 0.15rem;
+      margin-top: 0.1rem;
     }
+
+    .pub-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .item a.pub-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 0.25rem 0.7rem;
+      border: 1px solid #c9d6e6;
+      border-radius: 6px;
+      background: #f3f6fa;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .item a.pub-link:hover { background: #e6edf6; border-color: #a9bed8; }
+
+    .pub-link svg { width: 14px; height: 14px; flex: none; }
 
     /* ---------- skills ---------- */
 
@@ -325,10 +343,9 @@
       <h2><span class="lang-en">About</span><span class="lang-zh">關於</span></h2>
       <p class="lead lang-en">
         I am a Ph.D. student in Computer Science at National Taiwan University, advised by Prof. Chu-Song Chen.
-        My research focuses on video generation, specifically on keeping the scene consistent when the camera
-        moves away and returns. I also build applications that are deployed to real users.
+        I work on computer vision and deep learning. I also build applications that are deployed to real users.
       </p>
-      <p class="lead lang-zh">國立臺灣大學資訊工程學系博士生，指導教授為陳祝嵩老師。研究方向為影片生成，著重於鏡頭移開後再回到原處時的場景一致性。研究之外，也開發並維運實際上線的應用程式。</p>
+      <p class="lead lang-zh">國立臺灣大學資訊工程學系博士生，指導教授為陳祝嵩老師，研究領域為電腦視覺與深度學習。研究之外，也開發並維運實際上線的應用程式。</p>
     </section>
 
     <!-- ============ Education ============ -->
@@ -396,53 +413,33 @@
       </div>
     </section>
 
-    <!-- ============ Projects ============ -->
+    <!-- ============ Publications ============ -->
     <section>
-      <h2><span class="lang-en">Research</span><span class="lang-zh">研究</span></h2>
+      <h2><span class="lang-en">Publications</span><span class="lang-zh">論文發表</span></h2>
 
-      <div class="item">
-        <div class="item-head">
-          <span class="title lang-en">Scene-Consistent Video Generation</span>
-          <span class="title lang-zh">場景一致的影片生成</span>
-          <span class="date">2025 &ndash;</span>
+      <div class="item pub">
+        <div class="pub-title">Deep Depth from Focus with Transformer</div>
+        <div class="authors"><b>Jing-Sheng Chen</b>, Yong-Xiang Lin, Kai-Lung Hua</div>
+        <div class="venue"><i>IEEE MultiMedia</i>, 2026</div>
+        <p class="desc lang-en">Estimates depth from a stack of images of the same scene taken at different focus distances. The 1.2M-parameter Transformer model cuts depth error by 48% against the best published method on the real-world DDFF 12-Scene benchmark, and mixed-precision inference brings it from 188 ms to 10 ms.</p>
+        <p class="desc lang-zh">用同一台相機對不同距離對焦拍下多張影像，從中推算場景深度。模型以 Transformer 為核心，約 120 萬個參數；在真實拍攝的 DDFF 12-Scene 資料集上，深度誤差比先前最好的方法低 48%，改用混合精度推論後，單張推論時間從 188 毫秒降到 10 毫秒。</p>
+        <div class="pub-links">
+          <a class="pub-link" href="https://doi.org/10.1109/MMUL.2026.3741102"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="lang-en">Paper</span><span class="lang-zh">論文</span></a>
+          <a class="pub-link" href="https://github.com/lplpp163/DDFT"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.06-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="lang-en">Code</span><span class="lang-zh">程式碼</span></a>
         </div>
-        <div class="org">
-          <span class="lang-en">National Taiwan University</span>
-          <span class="lang-zh">國立臺灣大學</span>
-        </div>
-        <p class="desc lang-en">Ph.D. research. Current video models make convincing short clips but do not remember the scene: when the camera moves away and comes back, the room often looks different. I am building a 3D scene representation that is rendered from each new camera position to guide video generation, and updated with what each new frame shows.</p>
-        <p class="desc lang-zh">博士班研究。現有的影片生成模型能做出擬真的短片，但不會記住場景，鏡頭移開再回到原處，房間常常就變了樣。我在做一套三維場景表示，鏡頭移到新位置時先從它畫出參考畫面來引導影片生成，生成後再用新畫面更新它。</p>
       </div>
 
-      <div class="item">
-        <div class="item-head">
-          <span class="title lang-en">Deep Depth from Focus with Transformer</span>
-          <span class="title lang-zh">以 Transformer 做 Depth from Focus 深度估測</span>
-          <span class="date">2022.10 &ndash; 2024.06</span>
+      <div class="item pub">
+        <div class="pub-title">Real-Time Tracking of Laryngeal Motion via the Surface Depth-Sensing Technique for Radiotherapy in Laryngeal Cancer Patients</div>
+        <div class="authors">Wan-Ju Lee, Yi-Shing Leu, <b>Jing-Sheng Chen</b>, Kun-Yao Dai, Tien-Chi Hou, Chung-Ting Chang, Chi-Jung Li, Kai-Lung Hua, Yu-Jen Chen</div>
+        <div class="venue"><i>Bioengineering</i>, 2023</div>
+        <p class="desc lang-en">With MacKay Memorial Hospital. I wrote the deep-learning tracker that follows the larynx in depth-camera video while patients swallow. Its motion measurements were used in a prospective study of 7 patients to help set radiotherapy margins.</p>
+        <p class="desc lang-zh">與馬偕紀念醫院合作。我負責程式：用深度學習在深度相機影片中追蹤病人吞嚥時的喉部位置。量到的移動距離用在一項 7 位病人的前瞻性研究，協助醫師設定放射治療的照射範圍。</p>
+        <div class="pub-links">
+          <a class="pub-link" href="https://doi.org/10.3390/bioengineering10080908"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="lang-en">Paper</span><span class="lang-zh">論文</span></a>
         </div>
-        <div class="org">
-          <span class="lang-en">M.S. thesis, NTUST</span>
-          <span class="lang-zh">臺科大碩士論文</span>
-        </div>
-        <p class="desc lang-en">Estimating depth from a stack of images of the same scene taken at different focus distances. The 1.2M-parameter Transformer model cuts depth error by 48% against the best published method on the real-world DDFF 12-Scene benchmark, and mixed-precision inference brings it from 188 ms to 10 ms. The paper is in final revision at IEEE MultiMedia. <a href="https://github.com/lplpp163/DDFT">Code</a></p>
-        <p class="desc lang-zh">用同一台相機對不同距離對焦拍下多張影像，從中推算場景深度。模型以 Transformer 為核心，約 120 萬個參數；在真實拍攝的 DDFF 12-Scene 資料集上，深度誤差比先前最好的方法低 48%，改用混合精度推論後，單張推論時間從 188 毫秒降到 10 毫秒。論文已進入 IEEE MultiMedia 最終修訂階段。<a href="https://github.com/lplpp163/DDFT">程式碼</a></p>
-      </div>
-
-      <div class="item">
-        <div class="item-head">
-          <span class="title lang-en">Larynx Motion Tracking for Radiotherapy</span>
-          <span class="title lang-zh">喉癌放射治療的喉部動作追蹤</span>
-          <span class="date">2022 &ndash; 2023</span>
-        </div>
-        <div class="org">
-          <span class="lang-en">with MacKay Memorial Hospital</span>
-          <span class="lang-zh">與馬偕紀念醫院合作</span>
-        </div>
-        <p class="desc lang-en">Wrote the deep-learning tracker that follows the larynx in depth-camera video while patients swallow. Its motion measurements were used in a prospective study of 7 patients to help set radiotherapy margins (Bioengineering, 2023).</p>
-        <p class="desc lang-zh">負責程式：用深度學習在深度相機影片中追蹤病人吞嚥時的喉部位置。量到的移動距離用在一項 7 位病人的前瞻性研究，協助醫師設定放射治療的照射範圍，成果發表於 Bioengineering（2023）。</p>
       </div>
     </section>
-
     <!-- ============ Projects ============ -->
     <section>
       <h2><span class="lang-en">Projects</span><span class="lang-zh">專案經歷</span></h2>
@@ -599,32 +596,6 @@
           the model side: model selection, API integration, and tuning output quality.
         </p>
         <p class="desc lang-zh">決賽為兩天內依企業出題做出生成式 AI 的最小可行產品。我負責模型與 AI 功能開發，包含選模、串接與輸出品質調整。</p>
-      </div>
-    </section>
-
-    <!-- ============ Publications ============ -->
-    <section>
-      <h2><span class="lang-en">Publications</span><span class="lang-zh">論文發表</span></h2>
-
-      <div class="pub">
-        <div class="pub-title">Deep Depth from Focus with Transformer</div>
-        <div class="authors"><u>Chen, Jing-Sheng</u>, Lin, Yong-Xiang, Hua, Kai-Lung</div>
-        <div class="venue">
-          <span class="lang-en">IEEE MultiMedia, in final revision &middot; <a href="https://github.com/lplpp163/DDFT">Code</a></span>
-          <span class="lang-zh">IEEE MultiMedia，最終修訂中 &middot; <a href="https://github.com/lplpp163/DDFT">程式碼</a></span>
-        </div>
-      </div>
-
-      <div class="pub">
-        <div class="pub-title">
-          Real-Time Tracking of Laryngeal Motion via the Surface Depth-Sensing Technique for Radiotherapy in
-          Laryngeal Cancer Patients
-        </div>
-        <div class="authors">
-          Lee, Wan-Ju, Leu, Yi-Shing, <u>Chen, Jing-Sheng</u>, Dai, Kun-Yao, Hou, Tien-Chi, Chang, Chung-Ting,
-          Li, Chi-Jung, Hua, Kai-Lung, Chen, Yu-Jen
-        </div>
-        <div class="venue">Bioengineering, 2023</div>
       </div>
     </section>
 
