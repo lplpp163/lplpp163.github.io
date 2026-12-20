@@ -149,19 +149,24 @@
     .about p { margin: 0; color: var(--soft); font-size: 0.95rem; line-height: 1.7; }
     body[data-lang="zh"] .about p { line-height: 1.85; }
 
+    .sec-head { position: relative; }
     .toggle-all {
       appearance: none;
-      margin-top: 0.8rem;
+      position: absolute;
+      right: 0;
+      top: -0.15rem;
       font: inherit;
-      font-size: 0.78rem;
-      color: var(--accent);
-      background: #f3f6fa;
-      border: 1px solid #c9d6e6;
-      border-radius: 6px;
-      padding: 0.2rem 0.7rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      padding: 0.1rem 0;
       cursor: pointer;
     }
-    .toggle-all:hover { background: #e6edf6; }
+    .toggle-all:hover { color: var(--accent); }
+    .toggle-all .when-open { display: none; }
+    .toggle-all[aria-pressed="true"] .when-open { display: inline; }
+    .toggle-all[aria-pressed="true"] .when-closed { display: none; }
 
     /* ---------- one-line rows ---------- */
 
@@ -324,11 +329,16 @@
     <section class="about">
       <p class="lang-en">I&rsquo;m a Ph.D. student in Computer Science at National Taiwan University, working on computer vision and deep learning. Most of my projects put models into real systems, from drones and cars on public roads to a hospital study. Outside research, I also do backend development and build AI automation tools.</p>
       <p class="lang-zh">臺大資工博士生，研究電腦視覺與深度學習。我做過的專案多半要把模型接上真實的系統，例如無人機、上路測試的車和醫院的臨床研究。研究之外，我也做後端開發和 AI 自動化工具。</p>
-      <button type="button" id="toggle-all" class="toggle-all" aria-pressed="false"><span class="lang-en">Show all details</span><span class="lang-zh">展開全部說明</span></button>
     </section>
 
     <section>
-      <h2><span class="lang-en">Experience</span><span class="lang-zh">經歷</span></h2>
+      <div class="sec-head">
+        <h2><span class="lang-en">Experience</span><span class="lang-zh">經歷</span></h2>
+        <button type="button" id="toggle-all" class="toggle-all" aria-pressed="false">
+          <span class="when-closed"><span class="lang-en">Expand all</span><span class="lang-zh">全部展開</span></span>
+          <span class="when-open"><span class="lang-en">Collapse all</span><span class="lang-zh">全部收合</span></span>
+        </button>
+      </div>
         <details class="row">
           <summary>
             <span class="r-main"><span class="r-title"><span class="lang-en">Backend Engineer Intern</span><span class="lang-zh">後端工程實習</span></span><span class="r-org"><span class="lang-en">Motise</span><span class="lang-zh">Motise</span></span></span>
@@ -486,11 +496,17 @@
       setLang(saved === 'zh' ? 'zh' : 'en');
 
       var toggle = document.getElementById('toggle-all');
+      var rows = document.querySelectorAll('details.row');
+      function sync() {
+        var allOpen = Array.prototype.every.call(rows, function (d) { return d.open; });
+        toggle.setAttribute('aria-pressed', String(allOpen));
+      }
       toggle.addEventListener('click', function () {
         var open = toggle.getAttribute('aria-pressed') !== 'true';
-        document.querySelectorAll('details.row').forEach(function (d) { d.open = open; });
-        toggle.setAttribute('aria-pressed', String(open));
+        rows.forEach(function (d) { d.open = open; });
+        sync();
       });
+      rows.forEach(function (d) { d.addEventListener('toggle', sync); });
     })();
   </script>
 
