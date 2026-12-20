@@ -23,89 +23,42 @@
 
     * { box-sizing: border-box; }
 
-    html { scroll-behavior: smooth; }
-
     body {
       margin: 0;
       font-family: "Inter", "Noto Sans TC", "Segoe UI", system-ui, sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.65;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
     }
 
-    body[data-lang="zh"] { line-height: 1.85; }
     body[data-lang="en"] .lang-zh { display: none; }
     body[data-lang="zh"] .lang-en { display: none; }
 
-    /* ---------- header ---------- */
+    .page {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      min-height: 100vh;
+    }
 
-    header {
+    /* ---------- sidebar ---------- */
+
+    .side {
       background: var(--navy);
-      color: #fff;
-      padding: 3rem 1.25rem 2.75rem;
-      position: relative;
+      color: #dbe4f0;
+      padding: 2.25rem 1.75rem 2rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
     }
-
-    .header-inner {
-      max-width: 780px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      flex-wrap: wrap;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .headshot {
-      width: 132px;
-      height: 132px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 3px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .header-text h1 {
-      margin: 0;
-      font-size: 1.95rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-    }
-
-    .header-text .subtitle {
-      margin: 0.45rem 0 0;
-      font-size: 1.02rem;
-      color: #c7d3e4;
-    }
-
-    .header-links {
-      margin-top: 0.9rem;
-      display: flex;
-      gap: 1.1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-      font-size: 0.88rem;
-    }
-
-    .header-links a {
-      color: #9fc0e8;
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-    }
-
-    .header-links a:hover { border-bottom-color: #9fc0e8; }
-
-    /* ---------- language switch ---------- */
 
     .lang-switch {
-      position: absolute;
-      top: 1.1rem;
-      right: 1.25rem;
       display: inline-flex;
       border: 1px solid rgba(255, 255, 255, 0.3);
       border-radius: 999px;
       overflow: hidden;
+      float: right;
     }
 
     .lang-switch button {
@@ -114,70 +67,139 @@
       border: 0;
       color: #c7d3e4;
       font: inherit;
-      font-size: 0.8rem;
-      padding: 0.3rem 0.85rem;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.75rem;
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
     }
 
     .lang-switch button:hover { color: #fff; }
     .lang-switch button[aria-pressed="true"] { background: #fff; color: var(--navy); }
 
-    /* ---------- layout ---------- */
-
-    main {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 2.5rem 1.25rem 1rem;
+    .headshot {
+      display: block;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.18);
     }
 
-    section { margin-bottom: 2.75rem; }
+    .side h1 {
+      color: #fff;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin: 1rem 0 0.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle { margin: 0; font-size: 0.88rem; color: #c7d3e4; }
+
+    .side-links { margin-top: 0.7rem; display: flex; gap: 1rem; font-size: 0.85rem; }
+    .side-links a { color: #9fc0e8; text-decoration: none; border-bottom: 1px solid transparent; }
+    .side-links a:hover { border-bottom-color: #9fc0e8; }
+
+    .side h2 {
+      color: #9fc0e8;
+      border-bottom-color: rgba(255, 255, 255, 0.14);
+      margin-top: 1.9rem;
+    }
+
+    .edu { margin-bottom: 0.7rem; font-size: 0.84rem; }
+    .edu-head { display: flex; justify-content: space-between; gap: 0.6rem; align-items: baseline; }
+    .edu-head b { color: #fff; font-weight: 500; }
+    .edu-note { color: #9aabc2; font-size: 0.78rem; margin-top: 0.1rem; }
+    .side .date { color: #8b9bb2; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .tag {
+      font-size: 0.76rem;
+      padding: 0.15rem 0.55rem;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #dbe4f0;
+    }
+
+    .langs { font-size: 0.8rem; color: #9aabc2; margin: 0.9rem 0 0; }
+
+    /* ---------- main ---------- */
+
+    main {
+      max-width: 860px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2.25rem 2.5rem 1rem;
+    }
+
+    section { margin-bottom: 1.9rem; }
 
     h2 {
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.11em;
       text-transform: uppercase;
       color: var(--accent);
-      margin: 0 0 1.1rem;
-      padding-bottom: 0.5rem;
+      margin: 0 0 0.5rem;
+      padding-bottom: 0.4rem;
       border-bottom: 1px solid var(--line);
     }
 
     body[data-lang="zh"] h2 { letter-spacing: 0.05em; }
 
-    p { margin: 0 0 0.85rem; }
+    .about p { margin: 0; color: var(--soft); font-size: 0.95rem; line-height: 1.7; }
+    body[data-lang="zh"] .about p { line-height: 1.85; }
 
-    .lead {
-      color: var(--soft);
-      font-size: 0.95rem;
+    .toggle-all {
+      appearance: none;
+      margin-top: 0.8rem;
+      font: inherit;
+      font-size: 0.78rem;
+      color: var(--accent);
+      background: #f3f6fa;
+      border: 1px solid #c9d6e6;
+      border-radius: 6px;
+      padding: 0.2rem 0.7rem;
+      cursor: pointer;
     }
+    .toggle-all:hover { background: #e6edf6; }
 
-    /* ---------- entries ---------- */
+    /* ---------- one-line rows ---------- */
 
-    .item {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 1.05rem 1.15rem;
-      margin-bottom: 0.85rem;
-    }
+    details.row { border-bottom: 1px solid #eef0f3; }
 
-    .item-head {
+    details.row summary {
+      list-style: none;
+      cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      gap: 0.75rem;
-      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 0.5rem 0 0.5rem 1.1rem;
+      position: relative;
     }
 
-    .title {
-      font-weight: 600;
-      font-size: 1.06rem;
-      color: var(--navy);
-      letter-spacing: -0.005em;
-      line-height: 1.4;
+    details.row summary::-webkit-details-marker { display: none; }
+
+    details.row summary::before {
+      content: "";
+      position: absolute;
+      left: 0.15rem;
+      top: 0.95rem;
+      width: 0.38rem;
+      height: 0.38rem;
+      border-right: 1.5px solid var(--faint);
+      border-bottom: 1.5px solid var(--faint);
+      transform: rotate(-45deg);
+      transition: transform 0.15s;
     }
+
+    details.row[open] summary::before { transform: rotate(45deg); top: 0.85rem; }
+    details.row summary:hover .r-title { color: var(--accent); }
+
+    .r-main { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.6rem; min-width: 0; }
+    .r-title { font-weight: 600; font-size: 0.95rem; color: var(--navy); }
+    .r-org { font-size: 0.84rem; color: var(--muted); }
+    .r-side { display: flex; align-items: baseline; gap: 0.6rem; flex: none; }
 
     .date {
       font-size: 0.78rem;
@@ -186,492 +208,257 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .org {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 0.15rem;
-    }
-
-    .note {
-      font-size: 0.8rem;
-      color: var(--faint);
-      margin-top: 0.15rem;
-    }
-
     .desc {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       line-height: 1.7;
       color: var(--soft);
-      margin: 0.55rem 0 0;
+      margin: 0 0 0.7rem 1.1rem;
     }
-
     body[data-lang="zh"] .desc { line-height: 1.85; }
-
-    .item a { color: var(--accent); }
-
-    /* ---------- competitions ---------- */
+    .desc a { color: var(--accent); }
 
     .result {
       display: inline-block;
-      font-size: 0.76rem;
+      font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 0.03em;
-      padding: 0.12rem 0.6rem;
+      padding: 0.05rem 0.5rem;
       border-radius: 999px;
       border: 1px solid var(--line);
       background: #eef2f7;
       color: var(--accent);
       white-space: nowrap;
     }
-
-    .result.award {
-      background: #fdf3e0;
-      border-color: #f0dcb4;
-      color: #8a5a10;
-    }
+    .result.award { background: #fdf3e0; border-color: #f0dcb4; color: #8a5a10; }
 
     /* ---------- publications ---------- */
 
-    .pub .pub-title {
-      font-weight: 600;
-      font-size: 1.02rem;
-      color: var(--navy);
-      line-height: 1.45;
-    }
+    details.pub summary .r-main { display: block; }
+    details.pub .r-title { display: block; line-height: 1.4; }
+    details.pub .r-org { display: block; margin-top: 0.15rem; }
+    details.pub .r-org b { color: var(--ink); font-weight: 600; }
+    details.pub { border-bottom: 0; }
 
-    .pub .authors {
-      font-size: 0.86rem;
-      color: var(--soft);
-      margin-top: 0.3rem;
-    }
-
-    .pub .authors b { font-weight: 600; color: var(--ink); }
-
-    .pub .venue {
-      font-size: 0.86rem;
-      color: var(--muted);
-      margin-top: 0.1rem;
-    }
-
-    .pub-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 0.75rem;
-    }
-
-    .item a.pub-link {
+    .pub-links { display: flex; gap: 0.45rem; margin: 0 0 0.55rem 1.1rem; padding-bottom: 0.55rem; border-bottom: 1px solid #eef0f3; }
+    a.pub-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      font-size: 0.8rem;
+      gap: 0.35rem;
+      font-size: 0.75rem;
       font-weight: 500;
       color: var(--accent);
       text-decoration: none;
-      padding: 0.25rem 0.7rem;
+      padding: 0.1rem 0.55rem;
       border: 1px solid #c9d6e6;
-      border-radius: 6px;
+      border-radius: 5px;
       background: #f3f6fa;
-      transition: background 0.15s, border-color 0.15s;
+    }
+    a.pub-link:hover { background: #e6edf6; }
+    .pub-link svg { width: 13px; height: 13px; flex: none; }
+
+    footer { padding: 1rem 0 2rem; font-size: 0.78rem; color: #9aa4b1; }
+
+    /* ---------- narrow screens ---------- */
+
+    @media (max-width: 860px) {
+      .page { display: block; }
+      .side { position: static; height: auto; padding: 1.5rem 1.25rem; }
+      main { padding: 1.5rem 1.25rem 1rem; }
+      details.row summary { flex-direction: column; gap: 0.1rem; }
     }
 
-    .item a.pub-link:hover { background: #e6edf6; border-color: #a9bed8; }
-
-    .pub-link svg { width: 14px; height: 14px; flex: none; }
-
-    /* ---------- skills ---------- */
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .tag {
-      font-size: 0.85rem;
-      padding: 0.22rem 0.7rem;
-      border-radius: 6px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      color: #3d4753;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1.25rem 2.5rem;
-      font-size: 0.82rem;
-      color: #9aa4b1;
-    }
-
-    @media (max-width: 560px) {
-      header { padding-top: 3.6rem; }
-      .header-text h1 { font-size: 1.6rem; }
-      .headshot { width: 110px; height: 110px; }
-      .date { white-space: normal; }
-    }
   </style>
 </head>
 
 <body data-lang="en">
+<div class="page">
 
-  <header>
+  <aside class="side">
     <div class="lang-switch" role="group" aria-label="Language">
       <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
       <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
     </div>
-
-    <div class="header-inner">
-      <img src="headshot.jpg" alt="Jing-Sheng Chen" class="headshot" />
-      <div class="header-text">
-        <h1><span class="lang-en">Jing-Sheng Chen</span><span class="lang-zh">陳靖升</span></h1>
-        <p class="subtitle">
-          <span class="lang-en">Ph.D. Student, Computer Science &middot; National Taiwan University (NTU)</span>
-          <span class="lang-zh">國立臺灣大學 資訊工程學系 博士班</span>
-        </p>
-        <div class="header-links">
-          <a href="https://github.com/lplpp163">GitHub</a>
-          <a href="https://ezquiz-tcte.github.io/">EZQuiz</a>
-        </div>
-      </div>
+    <img src="headshot.jpg" alt="Jing-Sheng Chen" class="headshot" />
+    <h1><span class="lang-en">Jing-Sheng Chen</span><span class="lang-zh">陳靖升</span></h1>
+    <p class="subtitle"><span class="lang-en">Ph.D. Student, Computer Science<br />National Taiwan University</span><span class="lang-zh">國立臺灣大學<br />資訊工程學系 博士班</span></p>
+    <div class="side-links">
+      <a href="https://github.com/lplpp163">GitHub</a>
+      <a href="https://ezquiz-tcte.github.io/">EZQuiz</a>
     </div>
-  </header>
+
+    <h2><span class="lang-en">Education</span><span class="lang-zh">學歷</span></h2>
+    <div class="edu">
+      <div class="edu-head"><b><span class="lang-en">Ph.D., CSIE, NTU</span><span class="lang-zh">臺大資工 博士</span></b><span class="date">2025 &ndash;</span></div>
+      <div class="edu-note"><span class="lang-en">Advisor: Prof. Chu-Song Chen</span><span class="lang-zh">指導教授：陳祝嵩</span></div>
+    </div>
+    <div class="edu">
+      <div class="edu-head"><b><span class="lang-en">M.S., AI Cross-disciplinary Tech., NTUST</span><span class="lang-zh">臺科大 人工智慧跨域科技所 碩士</span></b><span class="date">2022 &ndash; 2025</span></div>
+      <div class="edu-note"><span class="lang-en">Advisor: Prof. Kai-Lung Hua &middot; Exchange at Zhejiang University, 2024.09 &ndash; 2025.01</span><span class="lang-zh">指導教授：花凱龍 &middot; 浙江大學交換，2024.09 &ndash; 2025.01</span></div>
+    </div>
+    <div class="edu">
+      <div class="edu-head"><b><span class="lang-en">B.S., CSIE, NTUST</span><span class="lang-zh">臺科大資工 學士</span></b><span class="date">2017 &ndash; 2021</span></div>
+      <div class="edu-note"><span class="lang-en">Advisor: Prof. Rafael Kaliski</span><span class="lang-zh">指導教授：Rafael Kaliski</span></div>
+    </div>
+
+    <h2><span class="lang-en">Skills</span><span class="lang-zh">技能</span></h2>
+    <div class="tags">
+      <span class="tag">Python</span>
+      <span class="tag">C / C++</span>
+      <span class="tag">TypeScript</span>
+      <span class="tag">PyTorch</span>
+      <span class="tag">Deep Learning</span>
+      <span class="tag">Computer Vision</span>
+      <span class="tag">ONNX</span>
+      <span class="tag">TensorRT</span>
+      <span class="tag">NVIDIA Jetson</span>
+      <span class="tag">ROS</span>
+      <span class="tag">AWS</span>
+      <span class="tag">PostgreSQL</span>
+      <span class="tag">LLM Agents</span>
+      <span class="tag">MCP</span>
+      <span class="tag">Flutter (Dart)</span>
+    </div>
+    <p class="langs"><span class="lang-en">Chinese (native) &middot; English (TOEIC 895)</span><span class="lang-zh">中文（母語）&middot; 英文（TOEIC 895）</span></p>
+  </aside>
 
   <main>
-
-    <!-- ============ About ============ -->
-    <section>
-      <h2><span class="lang-en">About</span><span class="lang-zh">關於</span></h2>
-      <p class="lead lang-en">
-        I'm a Ph.D. student in Computer Science at National Taiwan University, working on computer vision and deep
-        learning. Much of my work has been about getting models to run outside the lab: depth estimation on a drone's
-        onboard computer, adaptive cruise control tested on public roads, and a larynx tracker used in a clinical study.
-      </p>
-      <p class="lead lang-en">
-        Outside research, I like taking on different kinds of problems: I have automated hospital order entry with
-        LLMs, competed in a robotic-arm contest, a generative-AI hackathon and a business competition, and built
-        EZQuiz, an exam-practice app with over 10,000 downloads.
-      </p>
-      <p class="lead lang-zh">臺大資工博士生，研究電腦視覺與深度學習。我做過的專案多半要把模型接上真實的系統：無人機、上路測試的車，以及醫院的臨床研究。</p>
-      <p class="lead lang-zh">研究之外，我也喜歡嘗試不同類型的問題：用 LLM 自動處理醫院訂單，參加過機械手臂、生成式 AI 黑客松與商業競賽，也獨自開發了下載超過一萬次的統測練習 App EZQuiz。</p>
+    <section class="about">
+      <p class="lang-en">I&rsquo;m a Ph.D. student in Computer Science at National Taiwan University, working on computer vision and deep learning. Most of my projects put models into real systems, from drones and cars on public roads to a hospital study, and I also build backends and AI tools that people use every day.</p>
+      <p class="lang-zh">臺大資工博士生，研究電腦視覺與深度學習。我做過的專案多半要把模型接上真實的系統，例如無人機、上路測試的車和醫院的臨床研究；研究之外，也開發後端與 AI 工具，交給別人每天使用。</p>
+      <button type="button" id="toggle-all" class="toggle-all" aria-pressed="false"><span class="lang-en">Show all details</span><span class="lang-zh">展開全部說明</span></button>
     </section>
 
-    <!-- ============ Education ============ -->
-    <section>
-      <h2><span class="lang-en">Education</span><span class="lang-zh">學歷</span></h2>
-
-      <div class="item">
-        <div class="item-head">
-          <span class="title lang-en">National Taiwan University</span>
-          <span class="title lang-zh">國立臺灣大學</span>
-          <span class="date">2025 &ndash;</span>
-        </div>
-        <div class="org">
-          <span class="lang-en">Ph.D., Department of Computer Science and Information Engineering</span>
-          <span class="lang-zh">資訊工程學系 博士班</span>
-        </div>
-        <div class="note">
-          <span class="lang-en">Advised by Prof. Chu-Song Chen</span>
-          <span class="lang-zh">指導教授：陳祝嵩</span>
-        </div>
-      </div>
-
-      <div class="item">
-        <div class="item-head">
-          <span class="title lang-en">Zhejiang University</span>
-          <span class="title lang-zh">浙江大學</span>
-          <span class="date">2024.09 &ndash; 2025.01</span>
-        </div>
-        <div class="org">
-          <span class="lang-en">Exchange Program, College of Computer Science and Technology</span>
-          <span class="lang-zh">計算機科學與技術學院 交換學生</span>
-        </div>
-      </div>
-
-      <div class="item">
-        <div class="item-head">
-          <span class="title lang-en">National Taiwan University of Science and Technology</span>
-          <span class="title lang-zh">國立臺灣科技大學</span>
-          <span class="date">2022 &ndash; 2025</span>
-        </div>
-        <div class="org">
-          <span class="lang-en">M.S., Graduate Institute of A.I. Cross-disciplinary Technology</span>
-          <span class="lang-zh">人工智慧跨域科技研究所 碩士</span>
-        </div>
-        <div class="note">
-          <span class="lang-en">Advised by Prof. Kai-Lung Hua</span>
-          <span class="lang-zh">指導教授：花凱龍</span>
-        </div>
-      </div>
-
-      <div class="item">
-        <div class="item-head">
-          <span class="title lang-en">National Taiwan University of Science and Technology</span>
-          <span class="title lang-zh">國立臺灣科技大學</span>
-          <span class="date">2017 &ndash; 2021</span>
-        </div>
-        <div class="org">
-          <span class="lang-en">B.S., Department of Computer Science and Information Engineering</span>
-          <span class="lang-zh">資訊工程系 學士</span>
-        </div>
-        <div class="note">
-          <span class="lang-en">Advised by Prof. Rafael Kaliski</span>
-          <span class="lang-zh">指導教授：Rafael Kaliski</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ Publications ============ -->
-    <section>
-      <h2><span class="lang-en">Publications</span><span class="lang-zh">論文發表</span></h2>
-
-      <div class="item pub">
-        <div class="pub-title">Deep Depth from Focus with Transformer</div>
-        <div class="authors"><b>Jing-Sheng Chen</b>, Yong-Xiang Lin, Kai-Lung Hua</div>
-        <div class="venue"><i>IEEE MultiMedia</i>, 2026</div>
-        <p class="desc lang-en">Estimates depth from a stack of images of the same scene taken at different focus distances. The 1.2M-parameter Transformer model cuts depth error by 48% against the best published method on the real-world DDFF 12-Scene benchmark, and mixed-precision inference brings it from 188 ms to 10 ms.</p>
-        <p class="desc lang-zh">用同一台相機對不同距離對焦拍下多張影像，從中推算場景深度。模型以 Transformer 為核心，約 120 萬個參數；在真實拍攝的 DDFF 12-Scene 資料集上，深度誤差比先前最好的方法低 48%，改用混合精度推論後，單張推論時間從 188 毫秒降到 10 毫秒。</p>
-        <div class="pub-links">
-          <a class="pub-link" href="https://doi.org/10.1109/MMUL.2026.3741102"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="lang-en">Paper</span><span class="lang-zh">論文</span></a>
-          <a class="pub-link" href="https://github.com/lplpp163/DDFT"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.06-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="lang-en">Code</span><span class="lang-zh">程式碼</span></a>
-        </div>
-      </div>
-
-      <div class="item pub">
-        <div class="pub-title">Real-Time Tracking of Laryngeal Motion via the Surface Depth-Sensing Technique for Radiotherapy in Laryngeal Cancer Patients</div>
-        <div class="authors">Wan-Ju Lee, Yi-Shing Leu, <b>Jing-Sheng Chen</b>, Kun-Yao Dai, Tien-Chi Hou, Chung-Ting Chang, Chi-Jung Li, Kai-Lung Hua, Yu-Jen Chen</div>
-        <div class="venue"><i>Bioengineering</i>, 2023</div>
-        <p class="desc lang-en">With MacKay Memorial Hospital. I wrote the deep-learning tracker that follows the larynx in depth-camera video while patients swallow. Its motion measurements were used in a prospective study of 7 patients to help set radiotherapy margins.</p>
-        <p class="desc lang-zh">與馬偕紀念醫院合作。我負責程式：用深度學習在深度相機影片中追蹤病人吞嚥時的喉部位置。量到的移動距離用在一項 7 位病人的前瞻性研究，協助醫師設定放射治療的照射範圍。</p>
-        <div class="pub-links">
-          <a class="pub-link" href="https://doi.org/10.3390/bioengineering10080908"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="lang-en">Paper</span><span class="lang-zh">論文</span></a>
-        </div>
-      </div>
-    </section>
-    <!-- ============ Experience ============ -->
     <section>
       <h2><span class="lang-en">Experience</span><span class="lang-zh">經歷</span></h2>
-
-      <div class="item">
-        <div class="item-head">
-          <span class="title lang-en">Backend Engineer Intern</span>
-          <span class="title lang-zh">後端工程實習</span>
-          <span class="date">2026.10 &ndash;</span>
-        </div>
-        <div class="org">
-          <span class="lang-en">Motise</span>
-          <span class="lang-zh">Motise</span>
-        </div>
-        <p class="desc lang-en">Maintain and extend the AWS backend of a mobile app in TypeScript: REST APIs, PostgreSQL schema migrations, and Lambda and SQS background jobs.</p>
-        <p class="desc lang-zh">維護與開發一款手機 App 的 AWS 後端，用 TypeScript 撰寫 REST API、處理 PostgreSQL 資料表遷移，並維護 Lambda 與 SQS 背景工作。</p>
-      </div>
-
-      <div class="item">
-        <div class="item-head">
-          <span class="title lang-en">AI Engineer Intern</span>
-          <span class="title lang-zh">AI 工程實習</span>
-          <span class="date">2026.03 &ndash; 2026.07</span>
-        </div>
-        <div class="org">
-          <span class="lang-en">Shunzhao Enterprise</span>
-          <span class="lang-zh">舜詔企業</span>
-        </div>
-        <p class="desc lang-en">Built a hospital order automation system: a Claude skill backed by a custom MCP email-parsing server that turns hospitals' daily order emails into daily reports and ERP import files, replacing manual data entry.</p>
-        <p class="desc lang-zh">開發醫院訂單自動化系統：用 Claude skill 搭配自己寫的郵件解析 MCP 伺服器，把醫院每天寄來的訂單信整理成日報表和 ERP 匯入檔，取代原本的人工輸入。</p>
-      </div>
+        <details class="row">
+          <summary>
+            <span class="r-main"><span class="r-title"><span class="lang-en">Backend Engineer Intern</span><span class="lang-zh">後端工程實習</span></span><span class="r-org"><span class="lang-en">Motise</span><span class="lang-zh">Motise</span></span></span>
+            <span class="r-side"><span class="date">2026.10 &ndash;</span></span>
+          </summary>
+          <p class="desc lang-en">Maintain and extend the AWS backend of a mobile app in TypeScript: REST APIs, PostgreSQL schema migrations, and Lambda and SQS background jobs.</p>
+          <p class="desc lang-zh">維護與開發一款手機 App 的 AWS 後端，用 TypeScript 撰寫 REST API、處理 PostgreSQL 資料表遷移，並維護 Lambda 與 SQS 背景工作。</p>
+        </details>
+        <details class="row">
+          <summary>
+            <span class="r-main"><span class="r-title"><span class="lang-en">AI Engineer Intern</span><span class="lang-zh">AI 工程實習</span></span><span class="r-org"><span class="lang-en">Shunzhao Enterprise</span><span class="lang-zh">舜詔企業</span></span></span>
+            <span class="r-side"><span class="date">2026.03 &ndash; 2026.07</span></span>
+          </summary>
+          <p class="desc lang-en">Built a hospital order automation system: a Claude skill backed by a custom MCP email-parsing server that turns hospitals' daily order emails into daily reports and ERP import files, replacing manual data entry.</p>
+          <p class="desc lang-zh">開發醫院訂單自動化系統：用 Claude skill 搭配自己寫的郵件解析 MCP 伺服器，把醫院每天寄來的訂單信整理成日報表和 ERP 匯入檔，取代原本的人工輸入。</p>
+        </details>
+        <details class="row">
+          <summary>
+            <span class="r-main"><span class="r-title"><span class="lang-en">Instructor, Applied AI Short Courses</span><span class="lang-zh">AI 應用短期專班 講師</span></span><span class="r-org"><span class="lang-en">Information Systems Training Program, National Taiwan University</span><span class="lang-zh">國立臺灣大學 資訊系統訓練班</span></span></span>
+            <span class="r-side"><span class="date">2026 &ndash;</span></span>
+          </summary>
+          <p class="desc lang-en">Design and teach two-day, ten-hour hands-on courses on applied AI tools, open to students of any background with no programming prerequisite. Topics include building web pages with AI coding assistants and AI-assisted image and copywriting, with each class ending in a finished piece of work.</p>
+          <p class="desc lang-zh">設計並教授兩天、共 10 小時的 AI 工具實作課程，不限背景與年齡，沒有程式基礎也能參加。主題包含用 AI 工具做網頁（vibe coding）與 AI 圖文創作，課程以完成一件成品為目標。</p>
+        </details>
     </section>
 
-    <!-- ============ Projects ============ -->
     <section>
-      <h2><span class="lang-en">Projects</span><span class="lang-zh">專案經歷</span></h2>
-
-      <div class="item">
-        <div class="item-head">
-          <span class="title lang-en">EZQuiz &mdash; Exam Practice App</span>
-          <span class="title lang-zh">EZQuiz 統測練習 App</span>
-          <span class="date">2022.07 &ndash;</span>
-        </div>
-        <div class="org">
-          <span class="lang-en">Founder &amp; sole developer</span>
-          <span class="lang-zh">創辦人／獨立開發者</span>
-        </div>
-        <p class="desc lang-en">A question-bank app for vocational high school students preparing for the national entrance exam, built in Flutter for Android and iOS, with over 10,000 downloads. <a href="https://ezquiz-tcte.github.io/">Website</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.ezquiz.tcteking">Google Play</a> &middot; <a href="https://apps.apple.com/app/id6816144736">App Store</a></p>
-        <p class="desc lang-zh">給準備統測的高職學生使用的題庫練習 App，用 Flutter 開發，Android 與 iOS 都有，下載超過 10,000 次。<a href="https://ezquiz-tcte.github.io/">官網</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.ezquiz.tcteking">Google Play</a> &middot; <a href="https://apps.apple.com/app/id6816144736">App Store</a></p>
-      </div>
-
-      <div class="item">
-        <div class="item-head">
-          <span class="title lang-en">Circuit-Board Inspection</span>
-          <span class="title lang-zh">電路板檢測</span>
-          <span class="date">2022.10 &ndash; 2024.06</span>
-        </div>
-        <div class="org">
-          <span class="lang-en">Kulicke &amp; Soffa, industry&ndash;academia project</span>
-          <span class="lang-zh">Kulicke &amp; Soffa 產學合作</span>
-        </div>
-        <p class="desc lang-en">Estimated the 3D shape of circuit boards with deep-learning depth from focus, the same approach as my M.S. thesis, applied to circuit-board images captured by the company, to locate glue-dispensing points on the production line.</p>
-        <p class="desc lang-zh">用深度學習的 Depth from Focus 方法，從公司實際拍攝的電路板影像推算板面的立體形狀，用來定位產線上的點膠位置。方法和碩士論文同一個方向，資料改用公司的實拍影像。</p>
-      </div>
-
-      <div class="item">
-        <div class="item-head">
-          <span class="title lang-en">Drone Obstacle Avoidance</span>
-          <span class="title lang-zh">無人機避障</span>
-          <span class="date">2023.05 &ndash; 2024.01</span>
-        </div>
-        <div class="org">
-          <span class="lang-en">ITRI, with NTU, NTHU and NTUST</span>
-          <span class="lang-zh">工業技術研究院，與臺大、清大、臺科大合作</span>
-        </div>
-        <p class="desc lang-en">Moved MiDaS depth estimation from a Python prototype to C++ on an NVIDIA Jetson Orin Nano through ONNX, so the drone could estimate obstacle distance on board. Tuned the VINS-Fusion localization system, including camera&ndash;IMU time synchronization and calibration.</p>
-        <p class="desc lang-zh">把單鏡頭深度估測模型 MiDaS 從 Python 原型轉成 C++，經 ONNX 部署到 NVIDIA Jetson Orin Nano，讓無人機能在機上估計障礙物距離。調整開源定位系統 VINS-Fusion，包含相機與 IMU 的時間同步與校正。</p>
-      </div>
-
-      <div class="item">
-        <div class="item-head">
-          <span class="title lang-en">Adaptive Cruise Control</span>
-          <span class="title lang-zh">自駕車主動車距控制</span>
-          <span class="date">2022.07 &ndash; 2023.03</span>
-        </div>
-        <div class="org">
-          <span class="lang-en">Micromax International Corp.</span>
-          <span class="lang-zh">Micromax International Corp.</span>
-        </div>
-        <p class="desc lang-en">Built adaptive cruise control on ROS in C++ and Python. Combined millimeter-wave radar with a YOLO camera detector accelerated by TensorRT, filtered the sparse and noisy radar points to pick out and track the car ahead, and tested on public roads.</p>
-        <p class="desc lang-zh">在 ROS 上用 C++ 與 Python 開發主動車距控制（ACC）。結合毫米波雷達與以 TensorRT 加速的 YOLO 物件偵測；雷達點少、雜訊多，我負責濾除雜訊、找出前車並持續追蹤，並實際上路測試。</p>
-      </div>
-
-      <div class="item">
-        <div class="item-head">
-          <span class="title lang-en">AIoT Remote Healthcare: Real-Time 3D Pose</span>
-          <span class="title lang-zh">AIoT 遠距醫療：即時 3D 姿態估測</span>
-          <span class="date">2020.02 &ndash; 2021.01</span>
-        </div>
-        <div class="org">
-          <span class="lang-en">Undergraduate capstone, NTUST</span>
-          <span class="lang-zh">臺科大大學專題</span>
-        </div>
-        <p class="desc lang-en">Ran pose estimation at 14 FPS on an NVIDIA Jetson Nano (OpenPose ran at 5 FPS), combined the 2D keypoints with ToF depth to get 3D joints, and sent only the keypoints to a Unity avatar over UDP, cutting traffic from about 100 KB/s of video to 6 KB/s.</p>
-        <p class="desc lang-zh">在 NVIDIA Jetson Nano 上以每秒 14 幀做人體姿態估測（OpenPose 只有每秒 5 幀），把 2D 關節點和 ToF 深度相機的資料結合成 3D 座標，再用 UDP 只傳關節點給 Unity 角色，傳輸量從傳影像的每秒約 100 KB 降到 6 KB。</p>
-      </div>
+      <h2><span class="lang-en">Publications</span><span class="lang-zh">論文發表</span></h2>
+        <details class="row pub">
+          <summary>
+            <span class="r-main"><span class="r-title">Deep Depth from Focus with Transformer</span><span class="r-org"><i>IEEE MultiMedia</i>, 2026 &middot; <b>Jing-Sheng Chen</b>, Yong-Xiang Lin, Kai-Lung Hua</span></span>
+          </summary>
+          <p class="desc lang-en">Estimates depth from a stack of images of the same scene taken at different focus distances. The 1.2M-parameter Transformer model cuts depth error by 48% against the best published method on the real-world DDFF 12-Scene benchmark, and mixed-precision inference brings it from 188 ms to 10 ms.</p>
+          <p class="desc lang-zh">用同一台相機對不同距離對焦拍下多張影像，從中推算場景深度。模型以 Transformer 為核心，約 120 萬個參數；在真實拍攝的 DDFF 12-Scene 資料集上，深度誤差比先前最好的方法低 48%，改用混合精度推論後，單張推論時間從 188 毫秒降到 10 毫秒。</p>
+        </details>
+        <div class="pub-links"><a class="pub-link" href="https://doi.org/10.1109/MMUL.2026.3741102"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="lang-en">Paper</span><span class="lang-zh">論文</span></a>
+          <a class="pub-link" href="https://github.com/lplpp163/DDFT"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.06-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="lang-en">Code</span><span class="lang-zh">程式碼</span></a></div>
+        <details class="row pub">
+          <summary>
+            <span class="r-main"><span class="r-title">Real-Time Tracking of Laryngeal Motion via the Surface Depth-Sensing Technique for Radiotherapy in Laryngeal Cancer Patients</span><span class="r-org"><i>Bioengineering</i>, 2023 &middot; Wan-Ju Lee, Yi-Shing Leu, <b>Jing-Sheng Chen</b>, Kun-Yao Dai, Tien-Chi Hou, Chung-Ting Chang, Chi-Jung Li, Kai-Lung Hua, Yu-Jen Chen</span></span>
+          </summary>
+          <p class="desc lang-en">With MacKay Memorial Hospital. I wrote the deep-learning tracker that follows the larynx in depth-camera video while patients swallow. Its motion measurements were used in a prospective study of 7 patients to help set radiotherapy margins.</p>
+          <p class="desc lang-zh">與馬偕紀念醫院合作。我負責程式：用深度學習在深度相機影片中追蹤病人吞嚥時的喉部位置。量到的移動距離用在一項 7 位病人的前瞻性研究，協助醫師設定放射治療的照射範圍。</p>
+        </details>
+        <div class="pub-links"><a class="pub-link" href="https://doi.org/10.3390/bioengineering10080908"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg><span class="lang-en">Paper</span><span class="lang-zh">論文</span></a></div>
     </section>
 
-    <!-- ============ Teaching ============ -->
     <section>
-      <h2><span class="lang-en">Teaching</span><span class="lang-zh">教學經歷</span></h2>
-
-      <div class="item">
-        <div class="item-head">
-          <span class="title lang-en">Instructor, Applied AI Short Courses</span>
-          <span class="title lang-zh">AI 應用短期專班 講師</span>
-          <span class="date">2026 &ndash;</span>
-        </div>
-        <div class="org">
-          <span class="lang-en">Information Systems Training Program, National Taiwan University</span>
-          <span class="lang-zh">國立臺灣大學 資訊系統訓練班</span>
-        </div>
-        <p class="desc lang-en">
-          Design and teach two-day, ten-hour hands-on courses on applied AI tools, open to students of any
-          background with no programming prerequisite. Topics include building web pages with AI coding
-          assistants and AI-assisted image and copywriting, with each class ending in a finished piece of work.
-        </p>
-        <p class="desc lang-zh">設計並教授兩天、共 10 小時的 AI 工具實作課程，不限背景與年齡，沒有程式基礎也能參加。主題包含用 AI 工具做網頁（vibe coding）與 AI 圖文創作，課程以完成一件成品為目標。</p>
-      </div>
+      <h2><span class="lang-en">Projects</span><span class="lang-zh">專案</span></h2>
+        <details class="row">
+          <summary>
+            <span class="r-main"><span class="r-title"><span class="lang-en">EZQuiz &mdash; Exam Practice App</span><span class="lang-zh">EZQuiz 統測練習 App</span></span><span class="r-org"><span class="lang-en">Founder &amp; sole developer</span><span class="lang-zh">創辦人／獨立開發者</span></span></span>
+            <span class="r-side"><span class="date">2022.07 &ndash;</span></span>
+          </summary>
+          <p class="desc lang-en">A question-bank app for vocational high school students preparing for the national entrance exam, built in Flutter for Android and iOS, with over 10,000 downloads. <a href="https://ezquiz-tcte.github.io/">Website</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.ezquiz.tcteking">Google Play</a> &middot; <a href="https://apps.apple.com/app/id6816144736">App Store</a></p>
+          <p class="desc lang-zh">給準備統測的高職學生使用的題庫練習 App，用 Flutter 開發，Android 與 iOS 都有，下載超過 10,000 次。<a href="https://ezquiz-tcte.github.io/">官網</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.ezquiz.tcteking">Google Play</a> &middot; <a href="https://apps.apple.com/app/id6816144736">App Store</a></p>
+        </details>
+        <details class="row">
+          <summary>
+            <span class="r-main"><span class="r-title"><span class="lang-en">Circuit-Board Inspection</span><span class="lang-zh">電路板檢測</span></span><span class="r-org"><span class="lang-en">Kulicke &amp; Soffa, industry&ndash;academia project</span><span class="lang-zh">Kulicke &amp; Soffa 產學合作</span></span></span>
+            <span class="r-side"><span class="date">2022.10 &ndash; 2024.06</span></span>
+          </summary>
+          <p class="desc lang-en">Estimated the 3D shape of circuit boards with deep-learning depth from focus, the same approach as my M.S. thesis, applied to circuit-board images captured by the company, to locate glue-dispensing points on the production line.</p>
+          <p class="desc lang-zh">用深度學習的 Depth from Focus 方法，從公司實際拍攝的電路板影像推算板面的立體形狀，用來定位產線上的點膠位置。方法和碩士論文同一個方向，資料改用公司的實拍影像。</p>
+        </details>
+        <details class="row">
+          <summary>
+            <span class="r-main"><span class="r-title"><span class="lang-en">Drone Obstacle Avoidance</span><span class="lang-zh">無人機避障</span></span><span class="r-org"><span class="lang-en">ITRI, with NTU, NTHU and NTUST</span><span class="lang-zh">工業技術研究院，與臺大、清大、臺科大合作</span></span></span>
+            <span class="r-side"><span class="date">2023.05 &ndash; 2024.01</span></span>
+          </summary>
+          <p class="desc lang-en">Moved MiDaS depth estimation from a Python prototype to C++ on an NVIDIA Jetson Orin Nano through ONNX, so the drone could estimate obstacle distance on board. Tuned the VINS-Fusion localization system, including camera&ndash;IMU time synchronization and calibration.</p>
+          <p class="desc lang-zh">把單鏡頭深度估測模型 MiDaS 從 Python 原型轉成 C++，經 ONNX 部署到 NVIDIA Jetson Orin Nano，讓無人機能在機上估計障礙物距離。調整開源定位系統 VINS-Fusion，包含相機與 IMU 的時間同步與校正。</p>
+        </details>
+        <details class="row">
+          <summary>
+            <span class="r-main"><span class="r-title"><span class="lang-en">Adaptive Cruise Control</span><span class="lang-zh">自駕車主動車距控制</span></span><span class="r-org"><span class="lang-en">Micromax International Corp.</span><span class="lang-zh">Micromax International Corp.</span></span></span>
+            <span class="r-side"><span class="date">2022.07 &ndash; 2023.03</span></span>
+          </summary>
+          <p class="desc lang-en">Built adaptive cruise control on ROS in C++ and Python. Combined millimeter-wave radar with a YOLO camera detector accelerated by TensorRT, filtered the sparse and noisy radar points to pick out and track the car ahead, and tested on public roads.</p>
+          <p class="desc lang-zh">在 ROS 上用 C++ 與 Python 開發主動車距控制（ACC）。結合毫米波雷達與以 TensorRT 加速的 YOLO 物件偵測；雷達點少、雜訊多，我負責濾除雜訊、找出前車並持續追蹤，並實際上路測試。</p>
+        </details>
+        <details class="row">
+          <summary>
+            <span class="r-main"><span class="r-title"><span class="lang-en">AIoT Remote Healthcare: Real-Time 3D Pose</span><span class="lang-zh">AIoT 遠距醫療：即時 3D 姿態估測</span></span><span class="r-org"><span class="lang-en">Undergraduate capstone, NTUST</span><span class="lang-zh">臺科大大學專題</span></span></span>
+            <span class="r-side"><span class="date">2020.02 &ndash; 2021.01</span></span>
+          </summary>
+          <p class="desc lang-en">Ran pose estimation at 14 FPS on an NVIDIA Jetson Nano (OpenPose ran at 5 FPS), combined the 2D keypoints with ToF depth to get 3D joints, and sent only the keypoints to a Unity avatar over UDP, cutting traffic from about 100 KB/s of video to 6 KB/s.</p>
+          <p class="desc lang-zh">在 NVIDIA Jetson Nano 上以每秒 14 幀做人體姿態估測（OpenPose 只有每秒 5 幀），把 2D 關節點和 ToF 深度相機的資料結合成 3D 座標，再用 UDP 只傳關節點給 Unity 角色，傳輸量從傳影像的每秒約 100 KB 降到 6 KB。</p>
+        </details>
     </section>
 
-    <!-- ============ Competitions ============ -->
     <section>
-      <h2><span class="lang-en">Competitions</span><span class="lang-zh">競賽經歷</span></h2>
-
-      <div class="item">
-        <div class="item-head">
-          <span class="title lang-en">4th President Chain Store Group Business Competition</span>
-          <span class="title lang-zh">第四屆統一超商關係企業商業競賽</span>
-          <span class="result award">
-            <span class="lang-en">Runner-up</span><span class="lang-zh">亞軍</span>
-          </span>
-        </div>
-        <div class="note">2026</div>
-        <p class="desc lang-en">Proposed a campus wallet app with game-style progression, after visiting campuses to find out what students actually need. Second of 6 finalist teams in our track.</p>
-        <p class="desc lang-zh">以校園錢包為主題，結合養成遊戲機制，實際走訪校園調查學生的真實需求後提出商業提案。同題組 6 隊進入決賽，獲第二名。</p>
-      </div>
-
-      <div class="item">
-        <div class="item-head">
-          <span class="title lang-en">DeployAI 2026 Hackathon</span>
-          <span class="title lang-zh">DeployAI 2026 黑客松</span>
-          <span class="result">
-            <span class="lang-en">Finalist</span><span class="lang-zh">入圍決賽</span>
-          </span>
-        </div>
-        <div class="note">2026</div>
-        <p class="desc lang-en">Used an LLM to find why customers leave in a telecom's support notes, and proposed a 90-day retention pilot. One of 8 finalists from 30+ teams.</p>
-        <p class="desc lang-zh">用大型語言模型分析電信公司的客服紀錄，找出客戶流失原因，提出 90 天留客方案。30 多隊中 8 隊入圍決賽。</p>
-      </div>
-
-      <div class="item">
-        <div class="item-head">
-          <span class="title lang-en">18th HIWIN Intelligent Robotic Arm Implementation Contest &mdash; Application Division</span>
-          <span class="title lang-zh">第十八屆上銀智慧機械手實作競賽 &mdash; 應用組</span>
-          <span class="result">
-            <span class="lang-en">Finalist</span><span class="lang-zh">入圍決賽</span>
-          </span>
-        </div>
-        <div class="note">2026</div>
-        <p class="desc lang-en">Programmed a robotic arm for billiards and record-handling tasks and designed a custom end effector. 41 university teams entered; 8 reached the Application Division final.</p>
-        <p class="desc lang-zh">負責程式開發，控制機械手臂完成撞球與搬運唱片等任務，並自行設計末端夾具。大專組 41 隊報名，應用組 8 隊入圍決賽。</p>
-      </div>
-
-      <div class="item">
-        <div class="item-head">
-          <span class="title lang-en">Taiwan Generative AI Application Hackathon</span>
-          <span class="title lang-zh">雲湧智生：臺灣生成式 AI 應用黑客松</span>
-          <span class="result">
-            <span class="lang-en">Finalist</span><span class="lang-zh">入圍決賽</span>
-          </span>
-        </div>
-        <div class="note">2026</div>
-        <p class="desc lang-en">
-          Two-day final round building a generative-AI minimum viable product from a corporate brief. I worked on
-          the model side: model selection, API integration, and tuning output quality.
-        </p>
-        <p class="desc lang-zh">決賽為兩天內依企業出題做出生成式 AI 的最小可行產品。我負責模型與 AI 功能開發，包含選模、串接與輸出品質調整。</p>
-      </div>
+      <h2><span class="lang-en">Competitions</span><span class="lang-zh">競賽</span></h2>
+        <details class="row">
+          <summary>
+            <span class="r-main"><span class="r-title"><span class="lang-en">4th President Chain Store Group Business Competition</span><span class="lang-zh">第四屆統一超商關係企業商業競賽</span></span></span>
+            <span class="r-side"><span class="result award"> <span class="lang-en">Runner-up</span><span class="lang-zh">亞軍</span> </span><span class="date">2026</span></span>
+          </summary>
+          <p class="desc lang-en">Proposed a campus wallet app with game-style progression, after visiting campuses to find out what students actually need. Second of 6 finalist teams in our track.</p>
+          <p class="desc lang-zh">以校園錢包為主題，結合養成遊戲機制，實際走訪校園調查學生的真實需求後提出商業提案。同題組 6 隊進入決賽，獲第二名。</p>
+        </details>
+        <details class="row">
+          <summary>
+            <span class="r-main"><span class="r-title"><span class="lang-en">DeployAI 2026 Hackathon</span><span class="lang-zh">DeployAI 2026 黑客松</span></span></span>
+            <span class="r-side"><span class="result"> <span class="lang-en">Finalist</span><span class="lang-zh">入圍決賽</span> </span><span class="date">2026</span></span>
+          </summary>
+          <p class="desc lang-en">Used an LLM to find why customers leave in a telecom's support notes, and proposed a 90-day retention pilot. One of 8 finalists from 30+ teams.</p>
+          <p class="desc lang-zh">用大型語言模型分析電信公司的客服紀錄，找出客戶流失原因，提出 90 天留客方案。30 多隊中 8 隊入圍決賽。</p>
+        </details>
+        <details class="row">
+          <summary>
+            <span class="r-main"><span class="r-title"><span class="lang-en">18th HIWIN Intelligent Robotic Arm Implementation Contest &mdash; Application Division</span><span class="lang-zh">第十八屆上銀智慧機械手實作競賽 &mdash; 應用組</span></span></span>
+            <span class="r-side"><span class="result"> <span class="lang-en">Finalist</span><span class="lang-zh">入圍決賽</span> </span><span class="date">2026</span></span>
+          </summary>
+          <p class="desc lang-en">Programmed a robotic arm for billiards and record-handling tasks and designed a custom end effector. 41 university teams entered; 8 reached the Application Division final.</p>
+          <p class="desc lang-zh">負責程式開發，控制機械手臂完成撞球與搬運唱片等任務，並自行設計末端夾具。大專組 41 隊報名，應用組 8 隊入圍決賽。</p>
+        </details>
+        <details class="row">
+          <summary>
+            <span class="r-main"><span class="r-title"><span class="lang-en">Taiwan Generative AI Application Hackathon</span><span class="lang-zh">雲湧智生：臺灣生成式 AI 應用黑客松</span></span></span>
+            <span class="r-side"><span class="result"> <span class="lang-en">Finalist</span><span class="lang-zh">入圍決賽</span> </span><span class="date">2026</span></span>
+          </summary>
+          <p class="desc lang-en">Two-day final round building a generative-AI minimum viable product from a corporate brief. I worked on the model side: model selection, API integration, and tuning output quality.</p>
+          <p class="desc lang-zh">決賽為兩天內依企業出題做出生成式 AI 的最小可行產品。我負責模型與 AI 功能開發，包含選模、串接與輸出品質調整。</p>
+        </details>
     </section>
 
-    <!-- ============ Skills ============ -->
-    <section>
-      <h2><span class="lang-en">Skills</span><span class="lang-zh">技能</span></h2>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">C / C++</span>
-        <span class="tag">TypeScript</span>
-        <span class="tag">PyTorch</span>
-        <span class="tag">Deep Learning</span>
-        <span class="tag">Computer Vision</span>
-        <span class="tag">ONNX</span>
-        <span class="tag">TensorRT</span>
-        <span class="tag">NVIDIA Jetson</span>
-        <span class="tag">ROS</span>
-        <span class="tag">AWS</span>
-        <span class="tag">PostgreSQL</span>
-        <span class="tag">LLM Agents</span>
-        <span class="tag">MCP</span>
-        <span class="tag">Flutter (Dart)</span>
-      </div>
-      <p class="desc lang-en" style="margin-top: 0.9rem;">
-        Chinese (native) &middot; English (TOEIC 895)
-      </p>
-      <p class="desc lang-zh" style="margin-top: 0.9rem;">
-        中文（母語）&middot; 英文（TOEIC 895）
-      </p>
-    </section>
-
+    <footer><span class="lang-en">&copy; 2026 Jing-Sheng Chen</span><span class="lang-zh">&copy; 2026 陳靖升</span></footer>
   </main>
-
-  <footer>
-    <span class="lang-en">&copy; 2026 Jing-Sheng Chen</span>
-    <span class="lang-zh">&copy; 2026 陳靖升</span>
-  </footer>
+</div>
 
   <script>
     (function () {
@@ -697,6 +484,13 @@
       var saved;
       try { saved = localStorage.getItem('lang'); } catch (e) {}
       setLang(saved === 'zh' ? 'zh' : 'en');
+
+      var toggle = document.getElementById('toggle-all');
+      toggle.addEventListener('click', function () {
+        var open = toggle.getAttribute('aria-pressed') !== 'true';
+        document.querySelectorAll('details.row').forEach(function (d) { d.open = open; });
+        toggle.setAttribute('aria-pressed', String(open));
+      });
     })();
   </script>
 
