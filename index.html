@@ -213,6 +213,10 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* fixed-width, left-aligned date column so start dates line up */
+    main .r-side .date { display: inline-block; width: 7.7rem; }
+    .side .edu-head .date { display: inline-block; width: 5.4rem; flex: none; }
+
     .desc {
       font-size: 0.88rem;
       line-height: 1.7;
@@ -269,6 +273,7 @@
       .side { position: static; height: auto; padding: 1.5rem 1.25rem; }
       main { padding: 1.5rem 1.25rem 1rem; }
       details.row summary { flex-direction: column; gap: 0.1rem; }
+      main .r-side .date { width: auto; }
     }
 
   </style>
@@ -349,7 +354,7 @@
         </details>
         <details class="row">
           <summary>
-            <span class="r-main"><span class="r-title"><span class="lang-en">AI Engineer Intern</span><span class="lang-zh">AI 工程實習</span></span><span class="r-org"><span class="lang-en">Shunzhao Enterprise</span><span class="lang-zh">舜詔企業</span></span></span>
+            <span class="r-main"><span class="r-title"><span class="lang-en">AI Engineer Intern</span><span class="lang-zh">AI 工程實習</span></span><span class="r-org"><span class="lang-en">Shunzhao</span><span class="lang-zh">舜詔企業</span></span></span>
             <span class="r-side"><span class="date">2026.03 &ndash; 2026.07</span></span>
           </summary>
           <p class="desc lang-en">Built a hospital order automation system: a Claude skill backed by a custom MCP email-parsing server that turns hospitals' daily order emails into daily reports and ERP import files, replacing manual data entry.</p>
@@ -357,7 +362,7 @@
         </details>
         <details class="row">
           <summary>
-            <span class="r-main"><span class="r-title"><span class="lang-en">Instructor, Applied AI Short Courses</span><span class="lang-zh">AI 應用短期專班 講師</span></span><span class="r-org"><span class="lang-en">Information Systems Training Program, National Taiwan University</span><span class="lang-zh">國立臺灣大學 資訊系統訓練班</span></span></span>
+            <span class="r-main"><span class="r-title"><span class="lang-en">Instructor, Applied AI Short Courses</span><span class="lang-zh">AI 應用短期專班 講師</span></span><span class="r-org"><span class="lang-en">NTU Information Systems Training Program</span><span class="lang-zh">臺大資訊系統訓練班</span></span></span>
             <span class="r-side"><span class="date">2026 &ndash;</span></span>
           </summary>
           <p class="desc lang-en">Design and teach two-day, ten-hour hands-on courses on applied AI tools, open to students of any background with no programming prerequisite. Topics include building web pages with AI coding assistants and AI-assisted image and copywriting, with each class ending in a finished piece of work.</p>
@@ -369,7 +374,8 @@
       <h2><span class="lang-en">Publications</span><span class="lang-zh">論文發表</span></h2>
         <details class="row pub">
           <summary>
-            <span class="r-main"><span class="r-title">Deep Depth from Focus with Transformer</span><span class="r-org"><i>IEEE MultiMedia</i>, 2026 &middot; <b>Jing-Sheng Chen</b>, Yong-Xiang Lin, Kai-Lung Hua</span></span>
+            <span class="r-main"><span class="r-title">Deep Depth from Focus with Transformer</span><span class="r-org"><i>IEEE MultiMedia</i> &middot; <b>Jing-Sheng Chen</b>, Yong-Xiang Lin, Kai-Lung Hua</span></span>
+            <span class="r-side"><span class="date">2026</span></span>
           </summary>
           <p class="desc lang-en">Estimates depth from a stack of images of the same scene taken at different focus distances. The 1.2M-parameter Transformer model cuts depth error by 48% against the best published method on the real-world DDFF 12-Scene benchmark, and mixed-precision inference brings it from 188 ms to 10 ms.</p>
           <p class="desc lang-zh">用同一台相機對不同距離對焦拍下多張影像，從中推算場景深度。模型以 Transformer 為核心，約 120 萬個參數；在真實拍攝的 DDFF 12-Scene 資料集上，深度誤差比先前最好的方法低 48%，改用混合精度推論後，單張推論時間從 188 毫秒降到 10 毫秒。</p>
@@ -378,7 +384,8 @@
           <a class="pub-link" href="https://github.com/lplpp163/DDFT"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.06-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg><span class="lang-en">Code</span><span class="lang-zh">程式碼</span></a></div>
         <details class="row pub">
           <summary>
-            <span class="r-main"><span class="r-title">Real-Time Tracking of Laryngeal Motion via the Surface Depth-Sensing Technique for Radiotherapy in Laryngeal Cancer Patients</span><span class="r-org"><i>Bioengineering</i>, 2023 &middot; Wan-Ju Lee, Yi-Shing Leu, <b>Jing-Sheng Chen</b>, Kun-Yao Dai, Tien-Chi Hou, Chung-Ting Chang, Chi-Jung Li, Kai-Lung Hua, Yu-Jen Chen</span></span>
+            <span class="r-main"><span class="r-title">Real-Time Tracking of Laryngeal Motion via the Surface Depth-Sensing Technique for Radiotherapy in Laryngeal Cancer Patients</span><span class="r-org"><i>Bioengineering</i> &middot; Wan-Ju Lee, Yi-Shing Leu, <b>Jing-Sheng Chen</b>, Kun-Yao Dai, Tien-Chi Hou, Chung-Ting Chang, Chi-Jung Li, Kai-Lung Hua, Yu-Jen Chen</span></span>
+            <span class="r-side"><span class="date">2023</span></span>
           </summary>
           <p class="desc lang-en">With MacKay Memorial Hospital. I wrote the deep-learning tracker that follows the larynx in depth-camera video while patients swallow. Its motion measurements were used in a prospective study of 7 patients to help set radiotherapy margins.</p>
           <p class="desc lang-zh">與馬偕紀念醫院合作。我負責程式：用深度學習在深度相機影片中追蹤病人吞嚥時的喉部位置。量到的移動距離用在一項 7 位病人的前瞻性研究，協助醫師設定放射治療的照射範圍。</p>
@@ -398,7 +405,7 @@
         </details>
         <details class="row">
           <summary>
-            <span class="r-main"><span class="r-title"><span class="lang-en">Circuit-Board Inspection</span><span class="lang-zh">電路板檢測</span></span><span class="r-org"><span class="lang-en">Kulicke &amp; Soffa, industry&ndash;academia project</span><span class="lang-zh">Kulicke &amp; Soffa 產學合作</span></span></span>
+            <span class="r-main"><span class="r-title"><span class="lang-en">Circuit-Board Inspection</span><span class="lang-zh">電路板檢測</span></span><span class="r-org"><span class="lang-en">Kulicke &amp; Soffa, industry&ndash;academia</span><span class="lang-zh">Kulicke &amp; Soffa 產學合作</span></span></span>
             <span class="r-side"><span class="date">2022.10 &ndash; 2024.06</span></span>
           </summary>
           <p class="desc lang-en">Estimated the 3D shape of circuit boards with deep-learning depth from focus, the same approach as my M.S. thesis, applied to circuit-board images captured by the company, to locate glue-dispensing points on the production line.</p>
@@ -450,7 +457,7 @@
         </details>
         <details class="row">
           <summary>
-            <span class="r-main"><span class="r-title"><span class="lang-en">18th HIWIN Intelligent Robotic Arm Implementation Contest &mdash; Application Division</span><span class="lang-zh">第十八屆上銀智慧機械手實作競賽 &mdash; 應用組</span></span></span>
+            <span class="r-main"><span class="r-title"><span class="lang-en">18th HIWIN Intelligent Robotic Arm Implementation Contest</span><span class="lang-zh">第十八屆上銀智慧機械手實作競賽 &mdash; 應用組</span></span></span>
             <span class="r-side"><span class="result"> <span class="lang-en">Finalist</span><span class="lang-zh">入圍決賽</span> </span><span class="date">2026</span></span>
           </summary>
           <p class="desc lang-en">Programmed a robotic arm for billiards and record-handling tasks and designed a custom end effector. 41 university teams entered; 8 reached the Application Division final.</p>
